@@ -1,0 +1,186 @@
+/* Altura real do header */
+:root {
+  --app-header-height: 3.5rem;
+  --app-footer-height: 3rem;
+}
+
+/* header fixo no topo */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--app-header-height);
+  z-index: 1040;
+}
+
+/* sidebar abaixo do header */
+.app-sidebar {
+  position: fixed;
+  top: var(--app-header-height);
+  left: 0;
+  width: 250px;
+  height: calc(100vh - var(--app-header-height));
+  z-index: 1038;
+}
+
+/* conteúdo principal também respeita o header */
+.app-main {
+  margin-top: var(--app-header-height);
+  margin-left: 250px;
+  min-height: calc(100vh - var(--app-header-height) - var(--app-footer-height));
+  padding-bottom: 1rem;
+  box-sizing: border-box;
+}
+
+/* footer */
+.app-footer {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  padding: 0.75rem 1rem;
+  background: #f3f6f9;
+  border-top: 1px solid #dee2e6;
+  position: relative;
+  z-index: 1020;
+}
+
+/* sidebar collapsed */
+.sidebar-collapse .app-sidebar {
+  width: 80px;
+}
+
+.sidebar-collapse .app-main {
+  margin-left: 80px;
+}
+
+.sidebar-collapse .app-footer {
+  margin-left: 80px;
+  width: calc(100% - 80px);
+}
+
+/* sidebar menu */
+.sidebar-menu .nav-link {
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background-color 0.2s;
+}
+
+/* hover do menu */
+.sidebar-menu .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* texto menu normal */
+.menu-text {
+  margin-left: 8px;
+}
+
+/* garante sidebar não quebre */
+.sidebar-collapse .nav-link {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Girar o chevron-left ao abrir */
+.nav-item .nav-chevron {
+  transition: transform 0.2s ease;
+}
+
+/* rotação quando menu está aberto */
+.menu-open > .nav-link .nav-chevron {
+  transform: rotate(-90deg);
+  transition: transform 0.2s ease;
+}
+
+/* remove contorno */
+.sidebar-collapse .app-sidebar .nav-link {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* sidebar colapsado - esconde texto */
+.sidebar-collapse .app-sidebar:not(:hover) .menu-text {
+  display: none;
+}
+
+/* sidebar colapsado - esconde icons */
+/*.sidebar-collapse .app-sidebar:not(:hover) .menu-icon {
+  display: none;
+}*/
+
+/* remove indent apenas quando não estiver em hover */
+.sidebar-collapse .app-sidebar:not(:hover) .nav-link {
+  text-indent: 0;
+  justify-content: center;
+}
+
+/* garante que não sobre texto residual */
+.sidebar-collapse .app-sidebar:not(:hover) .nav-link * {
+  white-space: nowrap;
+}
+
+/* esconde chevron quando sidebar está colapsado e sem hover */
+.sidebar-collapse .app-sidebar:not(:hover) .nav-chevron {
+  display: none;
+}
+
+/* esconde somente o chevron do sidebar */
+.app-sidebar:hover .nav-chevron {
+  display: inline-block;
+}
+
+.small-box {
+  position: relative;
+  border-radius: 6px;
+  color: #fff;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.small-box .inner h3 {
+  font-size: 2.2rem;
+  font-weight: 700;
+}
+
+.small-box .icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 72px;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Tabs estilo */
+.nav-tabs-custom {
+  background: #fff;
+  border-radius: 4px;
+  border-top: 3px solid #3c8dbc;
+  padding: 10px;
+}
+
+.nav-tabs-custom .nav-link {
+  color: #444;
+}
+
+.nav-tabs-custom .nav-link.active {
+  background: #fff;
+  border-color: #ddd #ddd #fff;
+  border-top: 3px solid #3c8dbc;
+  font-weight: 600;
+}
+
+.btn-cancel {
+  background-color: #adb5bd;
+  color: #fff;
+}
+
+.btn-cancel:hover {
+  background-color: #72787e;
+  color: #fff;
+}
+
+.tabel-actions {
+  width: 150px;
+}
